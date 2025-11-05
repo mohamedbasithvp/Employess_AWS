@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Index Page</h1>
+    <table border="1">
+        <tr>
+            <th>id</th>
+            <th>Name</th>
+            <th>Place</th>
+            <th>Phone</th>
+            <th>Gender</th>
+            <th>Salery</th>
+            <th>Buttons</th>
+        </tr>
+        {% for i in datails %}
+        <tr>
+            <td>{{i.id}}</td>
+            <td>{{i.name}}</td>
+            <td>{{i.place}}</td>
+            <td>{{i.phone}}</td>
+            <td>{{i.gender}}</td>
+            <td>{{i.salery}}</td>
+            <td>
+                <a href="{% url 'edit' i.id %}"><button type="submit">Edit</button></a>
+                <a href="{% url 'delete' i.id %}"><button type="Submit">Delete</button></a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <button type="submit"><a href="{% url 'add' %}">Add Details</a></button>
+    <!-- <a href="{% url 'add' %}"><button type="submit">Add Details</button></a> -->
+    <!-- <a><input href="{% url 'add' %}" type="submit"></a> -->
+    <button type="submit"><a href="{% url 'rest' %}">Fetch</a></button>
+    <a href="{% url 'login' %}"><button type="submit">Login</button></a>
+    <a href="{% url 'logout' %}"><button type="submit">Logout</button></a>
+    <a href="{% url 'register' %}"><button type="submit">Register</button></a>
+</body>
+</html>
